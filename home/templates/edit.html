@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Students Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .bg-blue { background-color: #007BFF; }
+    .btn-blue { background-color: #007BFF; color: white; }
+    .btn-blue:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="bg-blue text-white d-flex justify-content-between align-items-center p-3">
+    <h1 class="fs-5 m-0">Edit Student</h1>
+    <div>
+      <a href="/" class="btn btn-light me-2">Home</a>
+      <a href="/" class="btn btn-light">View Student</a>
+    </div>
+  </nav>
+
+  <!-- Form Card -->
+  <div class="container my-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+      <div class="card-body">
+        <h2 class="card-title fs-5 mb-4 text-primary">Attendance Form</h2>
+        <form action="/edit" method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="name" class="form-label">Student Name</label>
+            <input type="text" id="name" name="name" required value="{{selected.name}}" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="student_id" class="form-label">Student ID</label>
+            <input type="text" id="student_id" name="student_id" required value="{{selected.student_id}}" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label for="is_present" class="form-label">Attendance Status</label>
+            <select id="is_present" name="is_present" class="form-select">
+              <option value="True">Present</option>
+              <option value="False">Absent</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="date" class="form-label">Date</label>
+            <input type="datetime-local" id="date" name="date" required value="{{selected.date}}" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-blue w-100">Edit Student Data</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
